@@ -114,11 +114,6 @@
     white-space: normal;
   }
 
-  .navbar-brand-first,
-  .navbar-brand-last {
-    display: block;
-  }
-
   .navbar-inner nav {
     flex-shrink: 0;
   }
