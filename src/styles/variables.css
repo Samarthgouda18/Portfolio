@@ -1,0 +1,34 @@
+:root {
+  /* Colors — strict monochrome, no accent color */
+  --bg-page: #1F2020;
+  --bg-topbar: #2D2D2D;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-brand: 1.25rem;
+  --text-heading: clamp(2rem, 4vw, 3rem);
+  --line-height-body: 1.7;
+  --line-height-heading: 1.15;
+
+  /* Layout & Spacing */
+  --topbar-height: 72px;
+  --max-width: 1200px;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-section: clamp(5rem, 10vw, 8rem);
+
+  /* Geometry — square corners, no shadows, no gradients */
+  --radius-none: 0px;
+  --shadow-none: none;
+}
