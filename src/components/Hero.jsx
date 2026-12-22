@@ -32,8 +32,10 @@ function Hero() {
               View projects
             </a>
             <a
-              href="/resume.pdf"
+              href="/Samarth_Resume.pdf"
               download
+              target="_blank"
+              rel="noopener"
               className="hero-btn hero-btn-secondary"
             >
               Download resume
