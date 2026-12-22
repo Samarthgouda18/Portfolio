@@ -25,10 +25,6 @@
   color: var(--text-primary);
 }
 
-.navbar-brand-short {
-  display: none;
-}
-
 .navbar-links {
   display: flex;
   align-items: center;
@@ -105,12 +101,25 @@
   }
 }
 
-@media (max-width: 420px) {
-  .navbar-brand-full {
-    display: none;
+@media (max-width: 431px) {
+  .navbar-inner {
+    gap: var(--space-sm);
   }
 
-  .navbar-brand-short {
-    display: inline;
+  .navbar-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(14px, 4vw, 16px);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .navbar-brand-first,
+  .navbar-brand-last {
+    display: block;
+  }
+
+  .navbar-inner nav {
+    flex-shrink: 0;
   }
 }

@@ -20,8 +20,8 @@ function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#home" className="navbar-brand" onClick={handleLinkClick}>
-          <span className="navbar-brand-full">Samarth Danappagoudar</span>
-          <span className="navbar-brand-short">Samarth D.</span>
+          <span className="navbar-brand-first">Samarth</span>{' '}
+          <span className="navbar-brand-last">Danappagoudar</span>
         </a>
 
         <nav aria-label="Primary navigation">
