@@ -9,6 +9,8 @@ function HeroAbout() {
   const heroPhotoRef = useRef(null);
   const transitionPhotoRef = useRef(null);
   const aboutPhotoRef = useRef(null);
+  const mobileHeroPhotoRef = useRef(null);
+  const mobileAboutPhotoRef = useRef(null);
   const [imagesReady, setImagesReady] = useState(false);
 
   useEffect(() => {
@@ -17,6 +19,8 @@ function HeroAbout() {
       heroPhotoRef.current,
       transitionPhotoRef.current,
       aboutPhotoRef.current,
+      mobileHeroPhotoRef.current,
+      mobileAboutPhotoRef.current,
     ].filter(Boolean);
 
     Promise.all(portraits.map((image) => image.decode()))
@@ -37,18 +41,16 @@ function HeroAbout() {
     const stage = stageRef.current;
     const supportsViewTimeline =
       CSS.supports('animation-timeline: view()') &&
-      CSS.supports('animation-range: entry 0% cover 30%');
+      CSS.supports('animation-range: entry 0% entry 75%') &&
+      CSS.supports('view-timeline-name: --about-section') &&
+      CSS.supports('timeline-scope: --about-section');
 
-    if (
-      !stage ||
-      supportsViewTimeline ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (!stage || supportsViewTimeline) {
       return undefined;
     }
 
     stage.classList.add('no-view-timeline');
-    const observer = new IntersectionObserver(
+    const imageObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           entry.target.classList.toggle('is-visible', entry.isIntersecting);
@@ -58,11 +60,22 @@ function HeroAbout() {
     );
 
     stage.querySelectorAll('.scroll-fade-target').forEach((image) => {
-      observer.observe(image);
+      imageObserver.observe(image);
     });
+    const aboutSection = stage.querySelector('.about-region');
+    const aboutObserver = new IntersectionObserver(
+      ([entry]) => {
+        stage
+          .querySelector('.mobile-photo-sticky')
+          ?.classList.toggle('is-about-visible', entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    if (aboutSection) aboutObserver.observe(aboutSection);
 
     return () => {
-      observer.disconnect();
+      imageObserver.disconnect();
+      aboutObserver.disconnect();
       stage.classList.remove('no-view-timeline');
     };
   }, []);
@@ -74,6 +87,29 @@ function HeroAbout() {
       aria-busy={!imagesReady}
     >
       <div className="hero-about-viewport">
+        <div className="mobile-photo-sticky" aria-hidden="true">
+          <div className="mobile-photo-frame">
+            <img
+              ref={mobileHeroPhotoRef}
+              src="/me-about-optimized.jpg"
+              alt=""
+              width="1300"
+              height="1486"
+              loading="eager"
+              className="mobile-stage-photo mobile-stage-photo--hero"
+            />
+            <img
+              ref={mobileAboutPhotoRef}
+              src="/me-about.jpg"
+              alt=""
+              width="666"
+              height="1079"
+              loading="eager"
+              className="mobile-stage-photo mobile-stage-photo--about"
+            />
+          </div>
+        </div>
+
         <section id="home" className="hero-region" aria-label="Introduction">
           <div className="photo-frame-mover">
             <div className="stage-photo-frame">
