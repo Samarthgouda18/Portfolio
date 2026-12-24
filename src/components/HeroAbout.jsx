@@ -100,7 +100,7 @@ function HeroAbout() {
             />
             <img
               ref={mobileAboutPhotoRef}
-              src="/me-about.jpg"
+              src="/me.jpeg"
               alt=""
               width="666"
               height="1079"
@@ -115,7 +115,7 @@ function HeroAbout() {
             <div className="stage-photo-frame">
               <img
                 ref={transitionPhotoRef}
-                src="/me-about.jpeg"
+                src="/me.jpeg"
                 alt=""
                 aria-hidden="true"
                 width="666"
@@ -174,7 +174,7 @@ function HeroAbout() {
           <div className="about-desktop-media">
             <img
               ref={aboutPhotoRef}
-              src="/me-about.jpeg"
+              src="/me.jpeg"
               alt="Black-and-white side-profile portrait of Samarth facing left"
               width="666"
               height="1079"
